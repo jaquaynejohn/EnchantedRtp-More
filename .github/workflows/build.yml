@@ -22,12 +22,17 @@ jobs:
           distribution: temurin
           java-version: '25'
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.6.0'
+
       - name: Extract source
         run: unzip -q EnchantedRtp-Fabric-26.3-fixed.zip
 
       - name: Build mod
         working-directory: EnchantedRtp-Fabric
-        run: ./gradlew build
+        run: gradle build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
