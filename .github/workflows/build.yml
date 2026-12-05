@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'EnchantedRtp-Fabric-26.3.zip'
+      - 'EnchantedRtp-Fabric-26.3-fixed.zip'
       - '.github/workflows/build.yml'
 
 jobs:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up Java 25
@@ -22,20 +22,15 @@ jobs:
           distribution: temurin
           java-version: '25'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.6.0'
-
-      - name: Extract mod source
-        run: unzip -q EnchantedRtp-Fabric-26.3.zip
+      - name: Extract source
+        run: unzip -q EnchantedRtp-Fabric-26.3-fixed.zip
 
       - name: Build mod
         working-directory: EnchantedRtp-Fabric
-        run: gradle build
+        run: ./gradlew build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: EnchantedRTP-JAR
-          path: EnchantedRtp-Fabric/build/libs/enchantedrtp-1.0.0.jar
+          path: EnchantedRtp-Fabric/build/libs/*.jar
